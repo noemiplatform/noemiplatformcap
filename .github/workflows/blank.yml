@@ -1,4 +1,67 @@
-# This is a basic workflow to help you get started with Actions
+mkdir -p .github/workflows
+
+cat > .markdownlint.yaml <<'EOF'
+default: false
+
+MD001: true
+MD002: false
+
+MD003:
+  style: "atx"
+
+MD004:
+  style: "consistent"
+
+MD005: true
+MD006: false
+MD007: false
+MD009: false
+MD010: false
+EOF
+
+cat > .github/workflows/markdownlint.yml <<'EOF'
+name: markdownlint
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install markdownlint-cli2
+        run: npm install --save-dev markdownlint-cli2
+
+      - name: Run markdownlint
+        run: npx markdownlint-cli2 "**/*.md"
+EOF
+
+cat > package.json <<'EOF'
+{
+  "name": "your-repo",
+  "private": true,
+  "scripts": {
+    "lint:md": "markdownlint-cli2 \"**/*.md\""
+  },
+  "devDependencies": {
+    "markdownlint-cli2": "^0.13.0"
+  }
+}
+EOF
+
+cat > .gitignore <<'EOF'
+node_modules/
+EOF
+
+npm install# This is a basic workflow to help you get started with Actions
 
 name: CI
 
