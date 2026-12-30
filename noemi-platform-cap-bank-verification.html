@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Noemi Platform CAP - Bank Verification Report</title>
+  <style>
+    @page { size: Letter; margin: 0.6in; }
+    body { font-family: Arial, Helvetica, sans-serif; color: #172033; font-size: 11px; line-height: 1.42; margin: 0; }
+    h1 { font-size: 22px; margin: 0 0 4px; }
+    h2 { font-size: 14px; margin: 18px 0 7px; border-bottom: 1px solid #aab3c2; padding-bottom: 4px; }
+    .subtitle { color: #526078; margin-bottom: 16px; }
+    .notice { background: #fff8dc; border: 1px solid #dacb82; padding: 9px 11px; margin: 12px 0; }
+    .summary { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .card { border: 1px solid #ccd3df; padding: 8px 10px; }
+    .card strong { display: block; font-size: 15px; color: #123d70; }
+    table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+    th { background: #123d70; color: white; text-align: left; }
+    th, td { border: 1px solid #cbd2dd; padding: 6px; vertical-align: top; }
+    td.hash { font-family: monospace; font-size: 9px; word-break: break-all; }
+    a { color: #174b84; }
+    ul { margin: 4px 0 8px 18px; padding: 0; }
+    .small { font-size: 9px; color: #526078; }
+    .footer { margin-top: 18px; border-top: 1px solid #aab3c2; padding-top: 7px; font-size: 9px; color: #526078; }
+  </style>
+</head>
+<body>
+  <h1>Noemi Platform CAP</h1>
+  <div class="subtitle">Transaction and valuation verification report for partnership review</div>
+
+  <div class="notice">
+    <strong>Important valuation notice:</strong> The transaction data below is a public on-chain export.
+    The USD amounts are a working estimate based on a <strong>$3,000 USD per ETH</strong> repository valuation,
+    not a live quote or independently audited valuation. A bank reviewer should confirm the market price and
+    on-chain transactions independently before making a financial decision.
+  </div>
+
+  <div class="summary">
+    <div class="card">Transactions<strong>2</strong></div>
+    <div class="card">Recorded ETH amount<strong>1,927.554 ETH</strong></div>
+    <div class="card">USD estimate at $3,000/ETH<strong>$5,782,662.00</strong></div>
+    <div class="card">Report date<strong>December 30, 2026</strong></div>
+  </div>
+
+  <h2>Transaction details</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Transaction hash</th>
+        <th>Date (UTC)</th>
+        <th>Status</th>
+        <th>From</th>
+        <th>To</th>
+        <th>Amount</th>
+        <th>USD estimate</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="hash"><a href="https://etherscan.io/tx/0xe75f8d505dd6d06f71376f8f39eb9c0ba1fca02ef24659e8ef5eea631aecf5ac">0xe75f8d505dd6d06f71376f8f39eb9c0ba1fca02ef24659e8ef5eea631aecf5ac</a></td>
+        <td>2025-12-05 05:20:35</td>
+        <td>Success</td>
+        <td class="hash"><a href="https://etherscan.io/address/0x909Bc1d9E159aE272783C2C334E2F77d67F395e8">0x909Bc1d...395e8</a></td>
+        <td class="hash"><a href="https://etherscan.io/address/0xf33C87d3a36400e398d43dC28C3155fA7EEeaeC3">0xf33C87d...eaeC3</a></td>
+        <td>963.777 ETH</td>
+        <td>$2,891,331.00</td>
+      </tr>
+      <tr>
+        <td class="hash"><a href="https://etherscan.io/tx/0x92d59f0c48ed791cae874bee6762ce89c6d597a2b60bd675b744fbf031431acf">0x92d59f0c48ed791cae874bee6762ce89c6d597a2b60bd675b744fbf031431acf</a></td>
+        <td>2025-12-05 05:11:59</td>
+        <td>Success</td>
+        <td class="hash"><a href="https://etherscan.io/address/0x909Bc1d9E159aE272783C2C334E2F77d67F395e8">0x909Bc1d...395e8</a></td>
+        <td class="hash"><a href="https://etherscan.io/address/0xf33C87d3a36400e398d43dC28C3155fA7EEeaeC3">0xf33C87d3...eaeC3</a></td>
+        <td>963.777 ETH</td>
+        <td>$2,891,331.00</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>Primary data sources</h2>
+  <ul>
+    <li><a href="https://github.com/noemiplatform/noemiplatformcap/blob/main/export-token-0xba9fbf06291f42b4afffbf633e0d66d347b777cd%20(1).csv">Source CSV in the GitHub repository</a></li>
+    <li><a href="https://etherscan.io/address/0xba9fbf06291f42b4afffbf633e0d66d347b777cd">Wallet/address record on Etherscan</a></li>
+    <li><a href="https://etherscan.io/tx/0xe75f8d505dd6d06f71376f8f39eb9c0ba1fca02ef24659e8ef5eea631aecf5ac">Etherscan record - transaction 1</a></li>
+    <li><a href="https://etherscan.io/tx/0x92d59f0c48ed791cae874bee6762ce89c6d597a2b60bd675b744fbf031431acf">Etherscan record - transaction 2</a></li>
+  </ul>
+
+  <h2>For institutional review</h2>
+  <p>
+    Verify the transaction hashes, block numbers, addresses, timestamps, status, and transaction amounts directly
+    on Etherscan or another independent Ethereum explorer. Confirm the ETH/USD rate used for any financial
+    assessment at the required valuation date. Reconcile the source CSV against the underlying blockchain records
+    and retain this PDF together with the source data.
+  </p>
+
+  <div class="footer">
+    Prepared for partnership review: December 30, 2026. This report provides a traceable summary and is not a
+    custody statement, legal opinion, audit opinion, or guarantee of asset ownership or value.
+  </div>
+</body>
+</html>
